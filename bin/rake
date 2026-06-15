@@ -1,0 +1,12 @@
+#!/usr/bin/env ruby
+# Fix for logger gem issue in Ruby 2.7.8 + Rails 6.0.x
+require 'logger'
+
+begin
+  load File.expand_path('../spring', __FILE__)
+rescue LoadError => e
+  raise unless e.message.include?('spring')
+end
+require_relative '../config/boot'
+require 'rake'
+Rake.application.run
